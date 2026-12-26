@@ -1,0 +1,6 @@
+{
+  "name": "Ustaxona — Avto Restavratsiya",
+  "description": "Eski mashinalarni arzonga sotib oling, yuvib, zangini tozalab, dvigatelini ta'mirlab va bo'yab, xaridorlarga qimmatga sotib foyda qiling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

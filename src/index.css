@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0e1115;
+    color: #f4f4f6;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes car-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-3px, 2px) rotate(-0.4deg); }
+  45% { transform: translate(3px, -1px) rotate(0.3deg); }
+  70% { transform: translate(-2px, 1px) rotate(-0.2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(1.08);
+  }
+}
+
+@keyframes glint-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-car-shake {
+  animation: car-shake 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-up {
+  animation: float-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glint-sweep {
+  animation: glint-sweep 2.8s ease-in-out infinite;
+}
+
+.animate-soft-in {
+  animation: soft-fade-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-car-shake,
+  .animate-float-up,
+  .animate-glint-sweep,
+  .animate-soft-in {
+    animation: none;
+  }
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e1115;
+}
+::-webkit-scrollbar-thumb {
+  background: #272d36;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38414e;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.safe-b {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Compact phone landscape mode so the whole garage fits cleanly on one screen */
+@media (orientation: landscape) and (max-height: 540px) {
+  .landscape-header {
+    height: 48px !important;
+  }
+  .landscape-garage-wrap {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .landscape-stage {
+    min-height: 210px !important;
+    max-height: calc(100dvh - 150px) !important;
+  }
+  .landscape-title {
+    font-size: 1.5rem !important;
+    line-height: 1.1 !important;
+  }
+  .landscape-tool-btn {
+    min-height: 48px !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+}
+
+/* Subtle idle exhaust puff for tuning exhaust pipes */
+@keyframes exhaust-puff {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-34px, -10px) scale(1.6);
+    opacity: 0;
+  }
+}
+.animate-exhaust {
+  animation: exhaust-puff 1.4s ease-out infinite;
+}
+
+/* Simulated forced-rotate view on portrait phones when user taps Rotate */
+.forced-landscape-shell {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #0e1115;
+  z-index: 60;
+}
+
+/* Mechanic Character Animations */
+@keyframes leg-swing-front {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes leg-swing-back {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes arm-work-motion {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-3px); }
+}
+@keyframes torso-bob-motion {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+@keyframes head-nod-motion {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.animate-leg-front {
+  animation: leg-swing-front 0.42s ease-in-out infinite;
+}
+.animate-leg-back {
+  animation: leg-swing-back 0.42s ease-in-out infinite;
+}
+.animate-arm-work {
+  animation: arm-work-motion 0.34s ease-in-out infinite;
+}
+.animate-torso-bob {
+  animation: torso-bob-motion 0.42s ease-in-out infinite;
+}
+.animate-head-nod {
+  animation: head-nod-motion 0.65s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leg-front,
+  .animate-leg-back,
+  .animate-arm-work,
+  .animate-torso-bob,
+  .animate-head-nod,
+  .animate-exhaust {
+    animation: none;
+  }
+}
